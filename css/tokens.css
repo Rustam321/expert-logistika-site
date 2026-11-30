@@ -12,6 +12,7 @@
   --text-2: color-mix(in srgb, var(--graphite) 82%, var(--milk));
 
   /* Полупрозрачные оттенки палитры (тени, подложки, свечение): цвет — только через токен. Число — непрозрачность в % */
+  --graphite-08: color-mix(in srgb, var(--graphite) 8%, transparent);
   --graphite-14: color-mix(in srgb, var(--graphite) 14%, transparent);
   --graphite-50: color-mix(in srgb, var(--graphite) 50%, transparent);
   --graphite-55: color-mix(in srgb, var(--graphite) 55%, transparent);
@@ -38,6 +39,7 @@
   --fs-body: 1.0625rem;
   --fs-cap:  .8125rem;
 
+  --shadow-soft: 0 1px 2px var(--graphite-08), 0 16px 36px -28px var(--graphite-50); /* контактная + мягкая тень */
   --gutter: clamp(20px, 5vw, 72px);
   --ease: cubic-bezier(.22, 1, .36, 1);
 }

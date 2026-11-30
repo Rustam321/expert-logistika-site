@@ -17,8 +17,8 @@ a { color: inherit; }
 .skip { position: fixed; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; background: var(--milk); border-radius: 8px; transition: top .2s var(--ease); }
 .skip:focus { top: 12px; }
 
-h1, h2 { font-weight: 700; letter-spacing: -.025em; text-wrap: balance; }
-h1 { font-size: var(--fs-h1); line-height: 1; }
+h1, h2 { font-weight: 600; letter-spacing: -.012em; text-wrap: balance; }
+h1 { font-size: var(--fs-h1); line-height: 1; font-weight: 620; }
 h2 { font-size: var(--fs-h2); line-height: 1.06; }
 h3 { font-size: 1.375rem; font-weight: 600; line-height: 1.3; }
 .lead { font-size: var(--fs-lead); max-width: 36rem; text-wrap: pretty; }
@@ -32,7 +32,7 @@ h3 { font-size: 1.375rem; font-weight: 600; line-height: 1.3; }
   position: fixed; z-index: 30; top: 0; left: 0; padding: 10px 18px 12px 14px; border-radius: 0 0 22px 0; transform-origin: 0 0;
   transition: transform .25s var(--ease), background-color .25s var(--ease), box-shadow .25s var(--ease);
 }
-html:not(.js) .brand, html.scrolled .brand { background: var(--milk); box-shadow: 0 10px 30px -18px var(--graphite-50); }
+html:not(.js) .brand, html.scrolled .brand { background: var(--milk); box-shadow: var(--shadow-soft); }
 html.scrolled .brand { transform: scale(.74); } /* 140 → 104 px; transform, а не height: без пересчёта раскладки на каждом кадре */
 .brand img { display: block; height: 140px; width: auto; }
 
@@ -138,7 +138,7 @@ html.scrolled .brand { transform: scale(.74); } /* 140 → 104 px; transform, а
 .card {
   max-width: 68rem; padding: clamp(24px, 4vw, 56px); border-radius: 24px;
   background: var(--milk-94);
-  box-shadow: 0 24px 60px -32px var(--graphite-50);
+  box-shadow: var(--shadow-soft);
 }
 
 /* Схема «Полный цикл»: восемь узлов на двух уровнях (--n в разметке), соединены прямыми диагоналями (геометрия знака).
@@ -229,14 +229,14 @@ html:not(.js) .carousel__ctl { display: none; }
 .carousel__track::-webkit-scrollbar { display: none; }
 .slide { flex: 0 0 calc((100% - 2 * var(--gap)) / 3); min-width: 0; scroll-snap-align: start; }
 .slide figure { margin: 0; border-radius: 24px; outline-offset: 6px; }
-.slide img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 24px; background: var(--milk-72); box-shadow: 0 18px 40px -28px var(--graphite-50); }
+.slide img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 24px; background: var(--milk-72); box-shadow: var(--shadow-soft); }
 /* Подпись появляется под картинкой при наведении и фокусе; на сенсорных экранах, где наведения нет, видна всегда */
 .slide figcaption { min-height: 3em; margin-top: 14px; text-align: center; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; opacity: 0; transform: translateY(-6px); transition: opacity .25s var(--ease), transform .25s var(--ease); }
 .slide figure:hover figcaption, .slide figure:focus-within figcaption { opacity: 1; transform: none; }
 @media (hover: none) { .slide figcaption { opacity: 1; transform: none; } }
 .motion .slide img { transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
 @media (hover: hover) and (pointer: fine) { /* только мышь: на тач-экране «наведение» залипает после касания */
-  .motion .slide figure:hover img { transform: translateY(-8px); box-shadow: 0 26px 44px -26px var(--graphite-55); }
+  .motion .slide figure:hover img { transform: translateY(-8px); box-shadow: 0 1px 2px var(--graphite-08), 0 22px 40px -28px var(--graphite-55); }
 }
 
 /* ===== Блоки 06–07 лежат на светлых блоках фона ===== */
@@ -276,7 +276,7 @@ html:not(.js) .carousel__ctl { display: none; }
 .foot { padding: 56px var(--gutter) 64px; border-top: 1px solid var(--plane); }
 .foot .in { display: grid; grid-template-columns: auto minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; gap: 32px clamp(32px, 5vw, 80px); }
 .foot__logo { display: block; height: 108px; width: auto; }
-.foot__name { margin-bottom: 14px; font-size: 1.125rem; font-weight: 700; }
+.foot__name { margin-bottom: 14px; font-size: 1.125rem; font-weight: 600; }
 .foot address { font-style: normal; }
 .foot dl { display: grid; gap: 8px; margin: 0; font-size: .9375rem; }
 .foot dl > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1ch; }
@@ -339,7 +339,15 @@ html:not(.js) .carousel__ctl { display: none; }
 @media (max-width: 900px) {
   .scheme { height: auto; margin-top: 20px; }
   .scheme__line { display: none; }
-  .scheme__nodes { position: static; }
+  .scheme__nodes { position: relative; }
+  /* Нить по этапам заполняется прокруткой и подсвечивает пройденные точки (там, где браузер умеет анимацию от прокрутки) */
+  .node .dot { position: relative; z-index: 1; }
+  @supports (animation-timeline: view()) {
+    .motion .scheme__nodes { view-timeline-name: --stages; }
+    .motion .scheme__nodes::before, .motion .scheme__nodes::after { content: ""; position: absolute; left: 6px; top: 25px; bottom: 25px; width: 2px; background: var(--plane); }
+    .motion .scheme__nodes::after { background: var(--accent); transform-origin: top; animation: thread linear both; animation-timeline: --stages; animation-range: cover 22% cover 62%; }
+    .motion .node:not([aria-selected="true"]) .dot { animation: lit linear both; animation-timeline: --stages; animation-range: cover calc(22% + var(--i) * 5.7%) cover calc(23% + var(--i) * 5.7%); }
+  }
   .node, .node--up, .node--down {
     position: static; width: 100%; transform: none; flex-direction: row-reverse; justify-content: flex-end; align-items: center;
     gap: 14px; padding: 12px 0; border-top: 1px solid var(--plane); text-align: left;
@@ -362,14 +370,17 @@ html:not(.js) .carousel__ctl { display: none; }
   /* Светлый текст на синей воде не набирал 4,5:1 у нижних строк (замер 2,8–3,1): подложка из графита палитры, расчётный контраст ≥5,8 */
   .about .in { padding: 24px; border-radius: 20px; background: var(--graphite-62); }
   .btn { min-height: 48px; padding: 0 22px; }
-  .slide { flex-basis: 78%; }
+  /* На телефоне картинка в центре крупнее, соседние чуть меньше и бледнее (без размытия); на десктопе три категории равны */
+  .slide { flex-basis: 100%; scroll-snap-align: center; }
+  .carousel__track { margin-inline: 0; padding-inline: 11%; scroll-padding-inline: 0; }
+  @supports (animation-timeline: view(inline)) { .motion .slide { animation: pull linear both; animation-timeline: view(inline); } }
 }
 /* ===== Меню разделов на телефоне (до 1000 px) ===== */
 .burger { display: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--graphite); cursor: pointer; place-items: center; }
 .burger svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .menu {
   position: fixed; inset: 72px 12px auto auto; width: min(16rem, calc(100vw - 24px)); margin: 0; padding: 10px; border: 0; border-radius: 22px;
-  background: var(--milk); color: var(--graphite); box-shadow: 0 24px 60px -24px var(--graphite-50); opacity: 0; translate: 0 -8px;
+  background: var(--milk); color: var(--graphite); box-shadow: var(--shadow-soft); opacity: 0; translate: 0 -8px;
   transition: opacity .25s var(--ease), translate .25s var(--ease), display .25s allow-discrete, overlay .25s allow-discrete;
 }
 .menu:popover-open { display: grid; opacity: 1; translate: 0 0; }
@@ -433,6 +444,14 @@ button.tag:is(:hover, :focus-visible) { background: var(--milk-94); box-shadow: 
 .about { position: relative; }
 .about__tower { position: absolute; z-index: -1; left: 44%; bottom: -6%; width: min(26vw, 400px); height: auto; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, var(--graphite) 55%, transparent); mask-image: linear-gradient(to bottom, var(--graphite) 55%, transparent); }
 @media (max-width: 1000px) { .about__tower { display: none; } }
+
+/* «Груз в пути» — после отрисовки по каждой дуге один раз пробегает огонёк (копии дуг создаёт main.js) */
+.ride { fill: none; stroke: var(--accent); stroke-width: 13; stroke-linecap: round; stroke-dasharray: .001 2; stroke-dashoffset: .12; pointer-events: none; filter: drop-shadow(0 0 2px var(--milk)) drop-shadow(0 0 2px var(--milk)) drop-shadow(0 0 8px var(--accent)); } /* бусина с молочным ободком: заметна на светлом глобусе */
+.motion .globe.is-in .ride { animation: ride 1.4s cubic-bezier(.45, .05, .55, .95) calc(1.5s + var(--i) * .18s) both; }
+@keyframes ride { from { stroke-dashoffset: .12; } to { stroke-dashoffset: -1.1; } }
+@keyframes thread { from { scale: 1 0; } to { scale: 1 1; } }
+@keyframes lit { from { border-color: var(--line); background: var(--milk); } to { border-color: var(--accent); background: var(--accent); } }
+@keyframes pull { 0%, 100% { scale: .88; opacity: .5; } 50% { scale: 1; opacity: 1; } }
 
 /* Телефоны уже 360 px: логотип и кнопка в шапке не наезжают друг на друга */
 @media (max-width: 359px) {

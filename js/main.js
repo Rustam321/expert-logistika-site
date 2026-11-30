@@ -119,6 +119,11 @@ const spy = new IntersectionObserver((entries) => {
 [document.querySelector('.hero'), ...['about', 'cycle', 'geo', 'profile', 'simurg', 'contact'].map((id) => document.getElementById(id))]
   .forEach((el) => spy.observe(el));
 
+// Огоньки по дугам глобуса — копии дуг (тот же путь и --i), анимацию задаёт css после появления блока
+if (html.classList.contains('motion')) {
+  document.querySelectorAll('.globe .arc').forEach((a) => { const r = a.cloneNode(); r.setAttribute('class', 'ride'); a.after(r); });
+}
+
 // Меню разделов на телефоне: после выбора раздела и при расширении окна закрывается
 const menu = document.getElementById('menu');
 menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.hidePopover?.(); });
