@@ -44,12 +44,14 @@ if (document.documentElement.classList.contains('motion')) {
     if (r) { // sticky-эпизод: равные отрезки прокрутки — по числу этапов; путь = высота секции − высота закреплённого блока
       const len = r.height - Math.max(vh, sH);
       if (len > 0) {
-        const i = Math.min(stages - 1, Math.floor(clamp(-r.top / len) * stages));
+        const p = clamp(-r.top / len), i = Math.min(stages - 1, Math.floor(p * stages));
+        const a = Math.min(stages - 1, p * stages); // положение линии: доходит до узла i в момент, когда этап i становится активным
         const inside = r.top <= 0 && r.bottom >= Math.max(vh, sH), visible = r.top < vh && r.bottom > 0;
-        const key = `${i}${inside ? 'i' : ''}${visible ? 'v' : ''}`;
-        if (key !== sent) { // событие — только при смене состояния
+        const key = `${i}${inside ? 'i' + a.toFixed(2) : ''}${visible ? 'v' : ''}`;
+        if (key !== sent) { // событие — при смене состояния и, пока эпизод идёт, при заметном сдвиге линии
           sent = key;
-          card.dispatchEvent(new CustomEvent('scheme:scroll', { detail: { i, inside, visible } }));
+          cycle.style.setProperty('--pinp', p.toFixed(3));
+          card.dispatchEvent(new CustomEvent('scheme:scroll', { detail: { i, a, inside, visible } }));
         }
       }
     }

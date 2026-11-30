@@ -51,7 +51,9 @@ document.querySelectorAll('[data-scheme]').forEach((card) => {
     }
     if (focus) tabs[i].focus();
   };
-  const choose = (i, focus) => { manual = true; arm(); select(i, focus); };
+  const choose = (i, focus) => { manual = true; arm(); scheme.classList.remove('scrub'); select(i, focus); scheme.style.setProperty('--a', i); };
+  tablist.addEventListener('pointerdown', () => card.classList.remove('kbd'));
+  tablist.addEventListener('keydown', () => card.classList.add('kbd'), true); // с клавиатуры описание меняется без анимации
 
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => choose(i));
@@ -65,8 +67,10 @@ document.querySelectorAll('[data-scheme]').forEach((card) => {
   });
 
   card.addEventListener('scheme:scroll', (e) => {
-    if (!e.detail.visible) { manual = false; live.setAttribute('aria-live', 'off'); select(e.detail.i); } // вышли из секции — автоматика снова (выше: этап 1, ниже: «Результат»)
-    if (e.detail.inside && !manual) select(e.detail.i);
+    const { i, a, inside, visible } = e.detail;
+    if (!visible) { manual = false; live.setAttribute('aria-live', 'off'); select(i); scheme.style.setProperty('--a', i); } // вышли из секции — автоматика снова
+    scheme.classList.toggle('scrub', inside && !manual); // пока этапы листает прокрутка, линия идёт за ней без запаздывания
+    if (inside && !manual) { select(i); scheme.style.setProperty('--a', a.toFixed(3)); }
   });
   select(0);
 });
@@ -105,16 +109,20 @@ const track = profile.querySelector('.carousel__track'), play = profile.querySel
 }
 
 // Подсветка пункта меню по положению на странице (полоса в середине окна). У «Товарного профиля» своего пункта нет — горит «География»
-const links = new Map([...document.querySelectorAll('.top nav a')].map((a) => [a.hash.slice(1), a]));
-links.set('profile', links.get('geo'));
+const links = [...document.querySelectorAll('.top nav a, .menu a:not(.btn)')]; // меню шапки и меню телефона
 const spy = new IntersectionObserver((entries) => {
   entries.filter((e) => e.isIntersecting).forEach((e) => {
-    links.forEach((a) => a.removeAttribute('aria-current'));
-    links.get(e.target.id)?.setAttribute('aria-current', 'true');
+    const id = e.target.id === 'profile' ? 'geo' : e.target.id;
+    links.forEach((a) => (a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
 [document.querySelector('.hero'), ...['about', 'cycle', 'geo', 'profile', 'simurg', 'contact'].map((id) => document.getElementById(id))]
   .forEach((el) => spy.observe(el));
+
+// Меню разделов на телефоне: после выбора раздела и при расширении окна закрывается
+const menu = document.getElementById('menu');
+menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.hidePopover?.(); });
+matchMedia('(min-width: 1001px)').addEventListener('change', (e) => { if (e.matches && menu.hidePopover && menu.matches(':popover-open')) menu.hidePopover(); });
 
 // Логотип: на первом экране без плашки, после прокрутки — с плашкой и компактнее (css .brand)
 const onScroll = () => html.classList.toggle('scrolled', scrollY > 24);

@@ -44,8 +44,18 @@
     <a href="#simurg">SIMURG</a>
     <a href="#contact">Контакты</a>
   </nav>
+  <button class="burger" type="button" popovertarget="menu" aria-label="Меню разделов"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="btn btn--sm" href="#contact">Обсудить задачу</a>
 </header>
+<!-- Меню разделов до 1000 px: нативный popover (закрывается по Esc и нажатию мимо). Пункты те же, что в шапке -->
+<nav class="menu" id="menu" popover aria-label="Разделы">
+  <a href="#about">О компании</a>
+  <a href="#cycle">Полный цикл</a>
+  <a href="#geo">География</a>
+  <a href="#simurg">SIMURG</a>
+  <a href="#contact">Контакты</a>
+  <a class="btn" href="#contact">Обсудить задачу</a>
+</nav>
 
 <main id="main">
 <div class="story" id="top">
@@ -96,6 +106,7 @@
   <!-- 03 / ПОЛНЫЙ ЦИКЛ -->
   <section class="cycle" id="cycle" aria-labelledby="h-cycle">
     <div class="in">
+      <i class="beam beam--cycle" aria-hidden="true"></i><i class="beam beam--cycle2" aria-hidden="true"></i>
       <div class="card reveal" data-scheme>
         <h2 id="h-cycle">Одна система. Все этапы сделки</h2>
 
@@ -137,6 +148,7 @@
 
   <!-- 04 / ГЕОГРАФИЯ -->
   <section class="geo" id="geo" aria-labelledby="h-geo">
+    <i class="beam beam--geo" aria-hidden="true"></i>
     <div class="in">
       <div class="geo__text reveal">
         <h2 id="h-geo">Трансграничная торговля без ограничений</h2>
@@ -169,6 +181,7 @@
 
   <!-- 05 / ТОВАРНЫЙ ПРОФИЛЬ -->
   <section class="profile" id="profile" aria-labelledby="h-profile">
+    <i class="beam beam--profile" aria-hidden="true"></i>
     <div class="in">
       <div class="profile__head reveal">
         <div>
