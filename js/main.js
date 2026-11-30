@@ -71,16 +71,55 @@ document.querySelectorAll('[data-scheme]').forEach((card) => {
   select(0);
 });
 
-// Подсветка пункта меню по положению на странице (полоса в середине окна)
+// Карусель «Товарный профиль»: сама прокрутка — scroll-snap в css, здесь стрелки и автопрокрутка. Автопрокрутка (раз в 4,5 с) стоит,
+// пока на карусель наведена мышь или в ней фокус, пока её не видно, 10 с после свайпа и стрелок и пока человек не нажал
+// «Остановить»; при reduced-motion и Save-Data выключена с начала (WCAG 2.2.2: движение дольше 5 секунд должно останавливаться).
+const profile = document.querySelector('.profile');
+const track = profile.querySelector('.carousel__track'), play = profile.querySelector('[data-play]');
+{
+  const carousel = track.parentElement, smooth = html.classList.contains('motion') ? 'smooth' : 'auto';
+  let paused = false, hold = false, seen = false, touched = 0;
+  const wait = () => { touched = Date.now(); }; // человек листает сам — не уводим картинку из-под пальца
+  const go = (dir) => {
+    const step = track.querySelector('.slide').offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0);
+    const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    const left = dir > 0 ? (end ? 0 : track.scrollLeft + step) : (track.scrollLeft < 4 ? track.scrollWidth : track.scrollLeft - step);
+    track.scrollTo({ left, behavior: smooth });
+  };
+  const setPaused = (p) => {
+    paused = p;
+    profile.classList.toggle('is-paused', p);
+    play.setAttribute('aria-label', p ? 'Запустить автопрокрутку' : 'Остановить автопрокрутку');
+  };
+  profile.querySelectorAll('[data-dir]').forEach((b) => b.addEventListener('click', () => { wait(); go(+b.dataset.dir); }));
+  play.addEventListener('click', () => { touched = 0; setPaused(!paused); });
+  track.addEventListener('touchstart', wait, { passive: true });
+  const hover = (on) => (e) => { if (e.pointerType === 'mouse') hold = on; }; // касание не должно «залипать» паузой
+  carousel.addEventListener('pointerenter', hover(true));
+  carousel.addEventListener('pointerleave', hover(false));
+  carousel.addEventListener('focusin', () => { hold = true; });
+  carousel.addEventListener('focusout', () => { hold = false; });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(carousel);
+  setPaused(!html.classList.contains('motion'));
+  setInterval(() => { if (!paused && !hold && seen && !document.hidden && Date.now() - touched > 10000) go(1); }, 4500);
+}
+
+// Подсветка пункта меню по положению на странице (полоса в середине окна). У «Товарного профиля» своего пункта нет — горит «География»
 const links = new Map([...document.querySelectorAll('.top nav a')].map((a) => [a.hash.slice(1), a]));
+links.set('profile', links.get('geo'));
 const spy = new IntersectionObserver((entries) => {
   entries.filter((e) => e.isIntersecting).forEach((e) => {
     links.forEach((a) => a.removeAttribute('aria-current'));
     links.get(e.target.id)?.setAttribute('aria-current', 'true');
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
-[document.querySelector('.hero'), ...['about', 'cycle', 'geo', 'approach', 'simurg', 'contact'].map((id) => document.getElementById(id))]
+[document.querySelector('.hero'), ...['about', 'cycle', 'geo', 'profile', 'simurg', 'contact'].map((id) => document.getElementById(id))]
   .forEach((el) => spy.observe(el));
+
+// Логотип: на первом экране без плашки, после прокрутки — с плашкой и компактнее (css .brand)
+const onScroll = () => html.classList.toggle('scrolled', scrollY > 24);
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
 // Заглушки без адреса (.todo с href="#"): клик не должен открывать новую вкладку с этой же страницей
 document.querySelectorAll('a.todo[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
