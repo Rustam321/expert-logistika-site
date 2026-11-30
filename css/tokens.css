@@ -11,6 +11,24 @@
   /* Вторичный текст: смесь графита с молочным даёт ~7:1 на светлом фоне. */
   --text-2: color-mix(in srgb, var(--graphite) 82%, var(--milk));
 
+  /* Полупрозрачные оттенки палитры (тени, подложки, свечение): цвет — только через токен. Число — непрозрачность в % */
+  --graphite-14: color-mix(in srgb, var(--graphite) 14%, transparent);
+  --graphite-50: color-mix(in srgb, var(--graphite) 50%, transparent);
+  --graphite-55: color-mix(in srgb, var(--graphite) 55%, transparent);
+  --graphite-60: color-mix(in srgb, var(--graphite) 60%, transparent);
+  --graphite-62: color-mix(in srgb, var(--graphite) 62%, transparent);
+  --milk-40: color-mix(in srgb, var(--milk) 40%, transparent);
+  --milk-60: color-mix(in srgb, var(--milk) 60%, transparent);
+  --milk-72: color-mix(in srgb, var(--milk) 72%, transparent);
+  --milk-88: color-mix(in srgb, var(--milk) 88%, transparent);
+  --milk-94: color-mix(in srgb, var(--milk) 94%, transparent);
+  --accent-22: color-mix(in srgb, var(--accent) 22%, transparent);
+  --accent-35: color-mix(in srgb, var(--accent) 35%, transparent);
+  --accent-55: color-mix(in srgb, var(--accent) 55%, transparent);
+  --accent-80: color-mix(in srgb, var(--accent) 80%, transparent);
+  --plane-08: color-mix(in srgb, var(--plane) 8%, transparent);
+  --plane-55: color-mix(in srgb, var(--plane) 55%, transparent);
+
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 
   /* Мастер-промпт: H1 ≈ clamp(52px, 6vw, 104px), H2 44–72px. На телефонах ниже: «Управляем» в 52px не влезает в 360 px. */
