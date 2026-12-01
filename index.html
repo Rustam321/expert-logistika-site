@@ -16,9 +16,9 @@
 <link rel="preload" href="img/bg-2400.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="preload" href="fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/fonts.css?v=9d14df1c">
+<link rel="stylesheet" href="css/tokens.css?v=b1419e59">
+<link rel="stylesheet" href="css/site.css?v=a5c36668">
 <noscript><style>.panel[hidden] { display: block !important; }</style></noscript>
 <script>
   // .motion — только если нет prefers-reduced-motion и Save-Data; иначе статичные финальные кадры
@@ -26,11 +26,12 @@
     var c = navigator.connection;
     d.classList.add('js');
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(c && c.saveData)) d.classList.add('motion');
+    setTimeout(function () { d.classList.add('lit'); }, 3000); // интро ждёт декодированный фон (main.js), но не дольше 3 с
   })(document.documentElement);
 </script>
 </head>
 <body>
-<a class="skip" href="#main">К содержанию</a>
+<a class="skip" href="#main">К&nbsp;содержанию</a>
 
 <!-- Логотип без подписи: файл заказчика (brand/logo-transparent-original.png), прозрачный фон -->
 <a class="brand" href="#top" aria-label="Эксперт Логистика — в начало страницы">
@@ -38,23 +39,23 @@
 </a>
 <header class="top">
   <nav aria-label="Основная">
-    <a href="#about">О компании</a>
+    <a href="#about">О&nbsp;компании</a>
     <a href="#cycle">Полный цикл</a>
     <a href="#geo">География</a>
     <a href="#simurg">SIMURG</a>
-    <a href="#contact">Контакты</a>
+    <a href="#contacts">Контакты</a>
   </nav>
   <button class="burger" type="button" popovertarget="menu" aria-label="Меню разделов"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <a class="btn btn--sm" href="#contact">Обсудить задачу</a>
+  <a class="btn btn--sm" href="#contact" data-ask>Обсудить задачу</a>
 </header>
 <!-- Меню разделов до 1000 px: нативный popover (закрывается по Esc и нажатию мимо). Пункты те же, что в шапке -->
 <nav class="menu" id="menu" popover aria-label="Разделы">
-  <a href="#about">О компании</a>
+  <a href="#about">О&nbsp;компании</a>
   <a href="#cycle">Полный цикл</a>
   <a href="#geo">География</a>
   <a href="#simurg">SIMURG</a>
-  <a href="#contact">Контакты</a>
-  <a class="btn" href="#contact">Обсудить задачу</a>
+  <a href="#contacts">Контакты</a>
+  <a class="btn" href="#contact" data-ask>Обсудить задачу</a>
 </nav>
 
 <main id="main">
@@ -79,10 +80,10 @@
   <!-- 01 / HERO -->
   <section class="hero" aria-labelledby="h-hero">
     <div class="in">
-      <h1 id="h-hero">Управляем сложным</h1>
-      <p class="lead">Внешнеторговые сделки полного цикла для российского бизнеса. От закупки и финансирования до таможни и поставки&nbsp;товара</p>
+      <h1 id="h-hero"><span class="title">Управляем сложным</span></h1>
+      <p class="lead">Внешнеторговые сделки полного цикла для&nbsp;российского бизнеса. От&nbsp;закупки и&nbsp;финансирования до&nbsp;таможни и&nbsp;поставки&nbsp;товара</p>
       <p class="cta">
-        <a class="btn" href="#contact">Обсудить задачу</a>
+        <a class="btn" href="#contact" data-ask>Обсудить задачу</a>
         <a class="btn btn--ghost" href="#cycle">Как мы работаем</a>
       </p>
     </div>
@@ -93,11 +94,11 @@
     <!-- Силуэт делового здания на дальнем плане (мастер-промпт, блок 02): рисунок в палитре, верх срезан под углом знака -->
     <img class="about__tower" src="img/building.svg" alt="" width="600" height="900" loading="lazy" decoding="async">
     <div class="in">
-      <h2 id="h-about" class="reveal">Расширяя горизонты</h2>
-      <p class="lead reveal">Мы не торгуем товаром или услугами&nbsp;– оставьте это классическим посредникам. Мы формируем и&nbsp;сопровождаем Вашу внешнеторговую сделку как единый прозрачный процесс&nbsp;— от анализа рынков и&nbsp;закупки товара до получения результата в&nbsp;России</p>
+      <h2 id="h-about" class="reveal"><span class="title">Расширяя горизонты</span></h2>
+      <p class="lead reveal">Мы не&nbsp;торгуем товаром или услугами&nbsp;– оставьте это классическим посредникам. Мы формируем и&nbsp;сопровождаем Вашу внешнеторговую сделку как единый прозрачный процесс&nbsp;— от&nbsp;анализа рынков и&nbsp;закупки товара до&nbsp;получения результата в&nbsp;России</p>
       <!-- Ключевые особенности: точки всплывают по очереди (css «Расширяя горизонты»), порядок задаёт --i -->
       <ul class="pillars reveal">
-        <li style="--i:0">Единый оператор в РФ</li>
+        <li style="--i:0">Единый оператор в&nbsp;РФ</li>
         <li style="--i:1">Единая логика всех процессов</li>
         <li style="--i:2">Подключение возможностей «SIMURG»</li>
         <li style="--i:3">Индивидуальные решения</li>
@@ -110,40 +111,40 @@
     <div class="in">
       <i class="beam beam--cycle" aria-hidden="true"></i><i class="beam beam--cycle2" aria-hidden="true"></i>
       <div class="card reveal" data-scheme>
-        <h2 id="h-cycle">Одна система. Все этапы сделки</h2>
+        <h2 id="h-cycle"><span class="title">Одна система. Все этапы сделки</span></h2>
 
-        <!-- Восемь этапов: число в --n, viewBox обеих линий и точки polyline должны совпадать с ним -->
-        <div class="scheme" style="--n:8">
-          <svg class="scheme__line" viewBox="0 0 8 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <polyline points="0.5,0 1.5,1 2.5,0 3.5,1 4.5,0 5.5,1 6.5,0 7.5,1"/>
-          </svg>
-          <svg class="scheme__line scheme__line--done" viewBox="0 0 8 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <polyline points="0.5,0 1.5,1 2.5,0 3.5,1 4.5,0 5.5,1 6.5,0 7.5,1"/>
+        <!-- Восемь этапов по кругу («орбита»): контур, спицы и путь до активного этапа в квадрате 100×100; узлы css ставит в вершины -->
+        <div class="scheme">
+          <svg class="orbit" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <circle class="orbit__outer" cx="50" cy="50" r="47.5"/>
+            <path class="orbit__spokes" d="M50 50V16M50 50L74.04 25.96M50 50H84M50 50L74.04 74.04M50 50V84M50 50L25.96 74.04M50 50H16M50 50L25.96 25.96"/>
+            <path class="orbit__ring" d="M50 16L74.04 25.96L84 50L74.04 74.04L50 84L25.96 74.04L16 50L25.96 25.96Z"/>
+            <path class="orbit__done" pathLength="8" d="M50 16L74.04 25.96L84 50L74.04 74.04L50 84L25.96 74.04L16 50L25.96 25.96Z"/>
           </svg>
           <div class="scheme__nodes" role="tablist" aria-label="Этапы сделки">
-            <button class="node node--up"   role="tab" id="t1" aria-controls="p1" style="--i:0"><span class="lbl">Анализ</span><span class="dot"></span></button>
-            <button class="node node--down" role="tab" id="t2" aria-controls="p2" style="--i:1"><span class="lbl">Закупка</span><span class="dot"></span></button>
-            <button class="node node--up"   role="tab" id="t3" aria-controls="p3" style="--i:2"><span class="lbl">Финансы и расчёты</span><span class="dot"></span></button>
-            <button class="node node--down" role="tab" id="t4" aria-controls="p4" style="--i:3"><span class="lbl">Транспортная логистика</span><span class="dot"></span></button>
-            <button class="node node--up"   role="tab" id="t5" aria-controls="p5" style="--i:4"><span class="lbl">Складская и распределительная логистика</span><span class="dot"></span></button>
-            <button class="node node--down" role="tab" id="t6" aria-controls="p6" style="--i:5"><span class="lbl">Таможенное оформление</span><span class="dot"></span></button>
-            <button class="node node--up"   role="tab" id="t7" aria-controls="p7" style="--i:6"><span class="lbl">Легальный документооборот</span><span class="dot"></span></button>
-            <button class="node node--down" role="tab" id="t8" aria-controls="p8" style="--i:7"><span class="lbl">Результат сделки</span><span class="dot"></span></button>
+            <button class="node" role="tab" id="t1" aria-controls="p1" style="--i:0"><span class="lbl">Анализ</span><span class="dot"></span></button>
+            <button class="node" role="tab" id="t2" aria-controls="p2" style="--i:1"><span class="lbl">Закупка</span><span class="dot"></span></button>
+            <button class="node" role="tab" id="t3" aria-controls="p3" style="--i:2"><span class="lbl">Финансы и&nbsp;расчёты</span><span class="dot"></span></button>
+            <button class="node" role="tab" id="t4" aria-controls="p4" style="--i:3"><span class="lbl">Транспортная логистика</span><span class="dot"></span></button>
+            <button class="node" role="tab" id="t5" aria-controls="p5" style="--i:4"><span class="lbl">Складская и&nbsp;распределительная логистика</span><span class="dot"></span></button>
+            <button class="node" role="tab" id="t6" aria-controls="p6" style="--i:5"><span class="lbl">Таможенное оформление</span><span class="dot"></span></button>
+            <button class="node" role="tab" id="t7" aria-controls="p7" style="--i:6"><span class="lbl">Легальный документооборот</span><span class="dot"></span></button>
+            <button class="node" role="tab" id="t8" aria-controls="p8" style="--i:7"><span class="lbl">Результат сделки</span><span class="dot"></span></button>
           </div>
         </div>
 
         <!-- Описание «Анализа» — текст заказчика (правки к дизайну); остальные — черновик: в документах заказчика их нет, утвердить. -->
         <div class="panels" aria-live="polite">
-          <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1"><h3>Анализ</h3><p>Анализ предстоящей сделки с&nbsp;помощью профильных специалистов и ИИ-агентов согласно поставленной Вами задачи и формирование схемы сделки</p></div>
-          <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><h3>Закупка</h3><p>Поиск поставщика, согласование условий и сопровождение закупки под задачу клиента</p></div>
-          <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><h3>Финансы и расчёты</h3><p>Финансирование сделки и организация расчётов с поставщиком</p></div>
-          <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><h3>Транспортная логистика</h3><p>Маршрут и перевозка груза из страны закупки до получателя в России</p></div>
-          <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden><h3>Складская и распределительная логистика</h3><p>Хранение, комплектация и распределение груза на пути к получателю</p></div>
-          <div class="panel" role="tabpanel" id="p6" aria-labelledby="t6" hidden><h3>Таможенное оформление</h3><p>Декларирование груза и соблюдение требований при ввозе в Россию</p></div>
-          <div class="panel" role="tabpanel" id="p7" aria-labelledby="t7" hidden><h3>Легальный документооборот</h3><p>Подготовка и сопровождение документов на всех этапах сделки в рамках законодательства</p></div>
-          <div class="panel" role="tabpanel" id="p8" aria-labelledby="t8" hidden><h3>Результат сделки</h3><p>Товар доставлен получателю в России, сделка завершена</p></div>
+          <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1"><h3>Анализ</h3><p>Анализ предстоящей сделки с&nbsp;помощью профильных специалистов и&nbsp;ИИ-агентов согласно поставленной Вами задачи и&nbsp;формирование схемы сделки</p></div>
+          <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><h3>Закупка</h3><p>Поиск поставщика, согласование условий и&nbsp;сопровождение закупки под&nbsp;задачу клиента</p></div>
+          <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><h3>Финансы и&nbsp;расчёты</h3><p>Финансирование сделки и&nbsp;организация расчётов с&nbsp;поставщиком</p></div>
+          <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><h3>Транспортная логистика</h3><p>Маршрут и&nbsp;перевозка груза из&nbsp;страны закупки до&nbsp;получателя в&nbsp;России</p></div>
+          <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden><h3>Складская и&nbsp;распределительная логистика</h3><p>Хранение, комплектация и&nbsp;распределение груза на&nbsp;пути к&nbsp;получателю</p></div>
+          <div class="panel" role="tabpanel" id="p6" aria-labelledby="t6" hidden><h3>Таможенное оформление</h3><p>Декларирование груза и&nbsp;соблюдение требований при&nbsp;ввозе в&nbsp;Россию</p></div>
+          <div class="panel" role="tabpanel" id="p7" aria-labelledby="t7" hidden><h3>Легальный документооборот</h3><p>Подготовка и&nbsp;сопровождение документов на&nbsp;всех этапах сделки в&nbsp;рамках законодательства</p></div>
+          <div class="panel" role="tabpanel" id="p8" aria-labelledby="t8" hidden><h3>Результат сделки</h3><p>Товар доставлен получателю в&nbsp;России, сделка завершена</p></div>
         </div>
-        <p class="note">Этапы взаимосвязаны и не всегда идут строго по порядку</p>
+        <p class="note">Этапы взаимосвязаны и&nbsp;не&nbsp;всегда идут строго по&nbsp;порядку</p>
       </div>
     </div>
   </section>
@@ -153,8 +154,15 @@
     <i class="beam beam--geo" aria-hidden="true"></i>
     <div class="in">
       <div class="geo__text reveal">
-        <h2 id="h-geo">Трансграничная торговля без ограничений</h2>
-        <p class="lead">Содействие заказчику и поиск решений по осуществлению внешнеторговых сделок с&nbsp;Китаем, Европой и странами Ближнего Востока</p>
+        <h2 id="h-geo"><span class="title">Трансграничная торговля без&nbsp;ограничений</span></h2>
+        <p class="lead">Содействие заказчику и&nbsp;поиск решений по&nbsp;осуществлению внешнеторговых сделок с&nbsp;Китаем, Европой и&nbsp;странами Ближнего Востока</p>
+        <!-- Направления списком: тот же выбор, что у подписей на глобусе (нажатие закрепляет, наведение подсвечивает дуги) -->
+        <ul class="routes">
+          <li><button type="button" class="route" data-k="cn" aria-pressed="false"><span>Китай</span><i aria-hidden="true"></i><span class="vh">—</span><span>Россия</span></button></li>
+          <li><button type="button" class="route" data-k="eu" aria-pressed="false"><span>Европа</span><i aria-hidden="true"></i><span class="vh">—</span><span>Россия</span></button></li>
+          <li><button type="button" class="route" data-k="eg" aria-pressed="false"><span>Египет</span><i aria-hidden="true"></i><span class="vh">—</span><span>Россия</span></button></li>
+          <li><button type="button" class="route" data-k="ir" aria-pressed="false"><span>Иран</span><i aria-hidden="true"></i><span class="vh">—</span><span>Россия</span></button></li>
+        </ul>
       </div>
       <!-- Глобус: img/globe.svg (карта) + дуги и точки в тех же координатах 1000×1000 + подписи в процентах; всё это печатает tools/build_globe.py -->
       <div class="globe reveal" role="group" aria-label="Схема торговых маршрутов из Китая, Европы, Египта и Ирана в Россию">
@@ -170,13 +178,14 @@
           <circle class="pt pt--eg" cx="291.9" cy="573.6" r="6.5"/>
           <circle class="pt pt--ir" cx="429.7" cy="563.4" r="6.5"/>
           <circle class="pt pt--cn" cx="793.2" cy="428.9" r="6.5"/>
+          <circle class="halo" cx="390.8" cy="387.9" r="22"/>
           <circle class="pt pt--ru" cx="390.8" cy="387.9" r="10"/>
         </svg>
-        <button type="button" class="tag tag--cn" style="left:79.3%;top:42.9%;--tx:-50%;--ty:60%">Китай</button>
-        <button type="button" class="tag tag--eu" style="left:28.5%;top:36.3%;--tx:calc(-100% - 12px);--ty:-50%">Европа</button>
-        <button type="button" class="tag tag--eg" style="left:29.2%;top:57.4%;--tx:calc(-100% - 12px);--ty:-50%">Египет</button>
-        <button type="button" class="tag tag--ir" style="left:43.0%;top:56.3%;--tx:12px;--ty:-50%">Иран</button>
-        <span class="tag" style="left:39.1%;top:38.8%;--tx:-50%;--ty:-165%">Россия</span>
+        <button type="button" class="tag tag--cn" data-k="cn" style="left:79.3%;top:42.9%;--tx:-50%;--ty:60%">Китай</button>
+        <button type="button" class="tag tag--eu" data-k="eu" style="left:28.5%;top:36.3%;--tx:calc(-100% - 12px);--ty:-50%">Европа</button>
+        <button type="button" class="tag tag--eg" data-k="eg" style="left:29.2%;top:57.4%;--tx:calc(-100% - 12px);--ty:-50%">Египет</button>
+        <button type="button" class="tag tag--ir" data-k="ir" style="left:43.0%;top:56.3%;--tx:12px;--ty:-50%">Иран</button>
+        <span class="tag tag--ru" style="left:39.1%;top:38.8%;--tx:-50%;--ty:-175%">Россия</span>
       </div>
     </div>
   </section>
@@ -186,68 +195,63 @@
     <i class="beam beam--profile" aria-hidden="true"></i>
     <div class="in">
       <div class="profile__head reveal">
-        <div>
-          <h2 id="h-profile">Товарный профиль</h2>
-          <p class="lead">Большой опыт и универсальный характер нашей деятельности позволяет работать над поставками широкого ассортимента товаров</p>
-        </div>
-        <div class="carousel__ctl">
-          <button type="button" class="cbtn" data-dir="-1" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button type="button" class="cbtn" data-dir="1" aria-label="Вперёд"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
-          <button type="button" class="cbtn" data-play aria-label="Остановить автопрокрутку"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z"/></svg></button>
-        </div>
+        <h2 id="h-profile"><span class="title">Товарный профиль</span></h2>
+        <p class="lead">Большой опыт и&nbsp;универсальный характер нашей деятельности позволяет работать над&nbsp;поставками широкого ассортимента товаров</p>
       </div>
 
-      <!-- Карусель: прокрутка со scroll-snap (работает и без JS), стрелки и автопрокрутка — main.js. Первыми идут три категории, которые заказчик
-           просил вывести вперёд: кондитерские изделия и снэки, безалкогольные напитки, фрукты и овощи. Подпись под картинкой — при наведении/фокусе -->
-      <div class="carousel reveal" role="region" aria-roledescription="карусель" aria-label="Товарные категории">
-        <ul class="carousel__track">
-          <li class="slide"><figure tabindex="0"><img src="img/profile/confectionery.webp" alt="" width="840" height="560" loading="lazy" decoding="async"><figcaption>Кондитерские изделия, снэки</figcaption></figure></li>
-          <li class="slide"><figure tabindex="0"><img src="img/profile/soft-drinks.webp" alt="" width="840" height="560" loading="lazy" decoding="async"><figcaption>Безалкогольные напитки</figcaption></figure></li>
-          <li class="slide"><figure tabindex="0"><img src="img/profile/fruit-veg.webp" alt="" width="840" height="560" loading="lazy" decoding="async"><figcaption>Свежие фрукты и овощи</figcaption></figure></li>
-          <li class="slide"><figure tabindex="0"><img src="img/profile/meat.webp" alt="" width="840" height="560" loading="lazy" decoding="async"><figcaption>Охлажденное и замороженное мясо</figcaption></figure></li>
-          <li class="slide"><figure tabindex="0"><img src="img/profile/pharma.webp" alt="" width="840" height="560" loading="lazy" decoding="async"><figcaption>БАДы, лекарственные препараты и компоненты</figcaption></figure></li>
-          <li class="slide"><figure tabindex="0"><img src="img/profile/outdoor.webp" alt="" width="840" height="560" loading="lazy" decoding="async"><figcaption>Активный отдых и спортинвентарь</figcaption></figure></li>
-          <li class="slide"><figure tabindex="0"><img src="img/profile/moto.webp" alt="" width="840" height="560" loading="lazy" decoding="async"><figcaption>Мототранспорт и запчасти</figcaption></figure></li>
-          <li class="slide"><figure tabindex="0"><img src="img/profile/alcohol.webp" alt="" width="840" height="560" loading="lazy" decoding="async"><figcaption>Алкогольные напитки</figcaption></figure></li>
-          <li class="slide"><figure tabindex="0"><img src="img/profile/chemicals.webp" alt="" width="840" height="560" loading="lazy" decoding="async"><figcaption>Химия и нефтехимия</figcaption></figure></li>
-          <li class="slide"><figure tabindex="0"><img src="img/profile/industrial.webp" alt="" width="840" height="560" loading="lazy" decoding="async"><figcaption>Промышленное оборудование и инструмент</figcaption></figure></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 / SIMURG -->
-  <section class="simurg" id="simurg" aria-labelledby="h-simurg">
-    <div class="in">
-      <div class="portal reveal">
-        <!-- Логотип SIMURG: файл заказчика (brand/simurg-logo-original.png, 1254×1254, прозрачный фон), здесь только уменьшенный до 960 px.
-             Крупный, без рамки и линий — чисто логотип на общем фоне. Декоративный: имя есть в заголовке. От 1000 px — справа от текста, уже — над заголовком -->
-        <img class="portal__logo" src="img/simurg-logo.webp" width="960" height="960" alt="" loading="lazy" decoding="async">
-        <div class="portal__body">
-          <h2 id="h-simurg">SIMURG. Цифровая среда для работы со сделкой</h2>
-          <p class="lead">„Эксперт Логистика“ выступает оператором международной интеллектуальной торговой системы SIMURG на территории Российской Федерации. Мы находимся в постоянном контакте с заказчиком и осуществляем контроль над всеми этапами сделки с&nbsp;тем, чтобы она соответствовала российскому законодательству, в&nbsp;то время как непосредственное формирование и сопровождение сделки осуществляется за счет возможностей системы</p>
-          <!-- URL SIMURG не подтверждён: подставить и снять .todo -->
-          <p><a class="btn btn--ext todo" href="#" target="_blank" rel="noopener noreferrer">Перейти в SIMURG<span class="vh"> (откроется внешний сайт в новой вкладке)</span></a></p>
-        </div>
-      </div>
+      <!-- Категории списком (вместо карусели картинок, просьба пользователя); первыми три, которые заказчик просил вывести вперёд.
+           Каждая ведёт на свою плиту на products.html -->
+      <ul class="pidx reveal">
+        <li><a href="products.html#c-confectionery"><span>Кондитерские изделия, снэки</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="products.html#c-soft-drinks"><span>Безалкогольные напитки</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="products.html#c-fruit-veg"><span>Свежие фрукты и&nbsp;овощи</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="products.html#c-meat"><span>Охлажденное и&nbsp;замороженное мясо</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="products.html#c-pharma"><span>БАДы, лекарственные препараты и&nbsp;компоненты</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="products.html#c-outdoor"><span>Активный отдых и&nbsp;спортинвентарь</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="products.html#c-moto"><span>Мототранспорт и&nbsp;запчасти</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="products.html#c-alcohol"><span>Алкогольные напитки</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="products.html#c-chemicals"><span>Химия и&nbsp;нефтехимия</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="products.html#c-industrial"><span>Промышленное оборудование и&nbsp;инструмент</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ul>
+      <p class="profile__all reveal"><a class="btn btn--ghost" href="products.html">Все категории</a></p>
     </div>
   </section>
 
   <!-- 07 / ОБСУДИТЬ ЗАДАЧУ (вместе с формулой: бывший блок «Подход») -->
   <section class="contact" id="contact" aria-labelledby="h-contact">
-    <!-- Разобщённые тонкие диагональные панели: по прокрутке выравниваются в одну строгую конструкцию под углом знака -->
-    <div class="align" aria-hidden="true">
-      <i style="--k:0;--x0:-110px;--y0:70px;--r0:-26deg"></i>
-      <i style="--k:1;--x0:70px;--y0:-90px;--r0:34deg"></i>
-      <i style="--k:2;--x0:-40px;--y0:110px;--r0:18deg"></i>
-      <i style="--k:3;--x0:100px;--y0:60px;--r0:-38deg"></i>
-      <i style="--k:4;--x0:-70px;--y0:-80px;--r0:28deg"></i>
-    </div>
     <div class="in">
-      <h2 id="h-contact" class="reveal">У&nbsp;каждой сделки своя формула. У&nbsp;нас&nbsp;— решение</h2>
-      <p class="formula reveal"><span>Задача</span> <i>+</i> <span class="x">X<sub>1</sub><small style="--k:0">поставщик</small></span> <i>+</i> <span class="x">X<sub>2</sub><small style="--k:1">расчёты</small></span> <i>+</i> <span class="x">X<sub>3</sub><small style="--k:2">маршрут</small></span> <i>→</i> <span>Результат</span></p>
+      <!-- Тонкие плоскости: по прокрутке собираются из разброса в крупный X (css «Графит»). Первыми в панели, под текстом -->
+      <div class="align" aria-hidden="true">
+        <i style="--k:0;--x0:-110px;--y0:70px;--r0:-26deg"></i>
+        <i style="--k:1;--x0:70px;--y0:-90px;--r0:34deg"></i>
+        <i style="--k:2;--x0:-40px;--y0:110px;--r0:18deg"></i>
+        <i style="--k:3;--x0:100px;--y0:60px;--r0:-38deg"></i>
+        <i style="--k:4;--x0:-70px;--y0:-80px;--r0:28deg"></i>
+      </div>
+      <h2 id="h-contact" class="reveal"><span class="title">У&nbsp;каждой сделки своя формула. У&nbsp;нас&nbsp;— решение</span></h2>
+      <!-- «Формула» без уравнений (выбор пользователя вместо «Задача + X₁ + X₂ + X₃»): задача — X с тремя неизвестными — результат -->
+      <div class="xflow reveal"><span class="xflow__end">Задача</span><span class="xflow__line" aria-hidden="true"></span>
+        <div class="xflow__x"><span class="xflow__mark">X</span><ul><li>поставщик</li><li>расчёты</li><li>маршрут</li></ul></div>
+        <span class="xflow__line" aria-hidden="true"></span><span class="xflow__end">Результат</span></div>
       <p class="lead reveal">X&nbsp;— неизвестные элементы сделки: поставщик, расчёты, маршрут, документы и&nbsp;ограничения. Опишите Вашу задачу&nbsp;— обсудим возможную архитектуру сделки и&nbsp;следующий&nbsp;шаг</p>
-      <p class="cta reveal"><a class="btn" href="mailto:info@exsplog.ru">Связаться с нами</a></p>
+      <p class="cta reveal"><a class="btn" href="mailto:info@exsplog.ru" data-ask>Связаться с&nbsp;нами</a></p>
+    </div>
+  </section>
+
+  <!-- 06 / SIMURG (по просьбе пользователя стоит после блока 07) -->
+  <section class="simurg" id="simurg" aria-labelledby="h-simurg">
+    <div class="in">
+      <div class="portal reveal">
+        <!-- Логотип SIMURG: файл заказчика (brand/simurg-logo-original.png, 1254×1254, прозрачный фон), здесь только уменьшенный до 960 px.
+             Крупный, без рамок и линий; выходит из стеклянной панели с текстом. Декоративный: имя есть в заголовке. От 1001 px — справа, уже — над панелью -->
+        <img class="portal__logo" src="img/simurg-logo.webp" width="960" height="960" alt="" loading="lazy" decoding="async">
+        <div class="portal__body">
+          <h2 id="h-simurg"><span class="sim__word">SIMURG</span> <span class="sim__sub">Цифровая среда для&nbsp;работы со&nbsp;сделкой</span></h2>
+          <p class="lead">„Эксперт Логистика“ выступает оператором международной интеллектуальной торговой системы SIMURG на&nbsp;территории Российской Федерации.</p>
+          <p class="lead">Мы находимся в&nbsp;постоянном контакте с&nbsp;заказчиком и&nbsp;осуществляем контроль над&nbsp;всеми этапами сделки с&nbsp;тем, чтобы она соответствовала российскому законодательству, в&nbsp;то время как непосредственное формирование и&nbsp;сопровождение сделки осуществляется за&nbsp;счет возможностей системы</p>
+          <p><a class="btn btn--ext" href="https://www.simurg-global.com/" target="_blank" rel="noopener noreferrer">Перейти в&nbsp;SIMURG<span class="vh"> (откроется внешний сайт в&nbsp;новой вкладке)</span></a></p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -256,13 +260,13 @@
 
 <!-- Реквизиты и контакты — данные заказчика из правок к дизайну (адрес: «cтр.» и «gом.» в документе набраны в латинской раскладке, исправлено на «стр.» и «пом.»).
      Эл. почта и телефон заказчик собирается заменить: меняются здесь и в кнопке «Связаться с нами». Не подтверждено: телефон техподдержки, текст политики -->
-<footer class="foot">
+<footer class="foot" id="contacts">
   <div class="in">
     <img class="foot__logo" src="img/logo.webp" width="332" height="300" alt="Эксперт Логистика" loading="lazy" decoding="async">
     <address class="foot__req">
       <p class="foot__name">ООО «Эксперт Логистика»</p>
       <dl>
-        <div><dt>Адрес</dt><dd>111024, г. Москва, Муниципальный Округ Лефортово, ул. Авиамоторная, д. 50, стр. 2, пом. 56/14Ч</dd></div>
+        <div><dt>Адрес</dt><dd>111024, г.&nbsp;Москва, Муниципальный Округ Лефортово, ул.&nbsp;Авиамоторная, д.&nbsp;50, стр.&nbsp;2, пом.&nbsp;56/14Ч</dd></div>
         <div><dt>ИНН</dt><dd>9722082129</dd></div>
         <div><dt>КПП</dt><dd>772201001</dd></div>
         <div><dt>ОГРН</dt><dd>1247700556839</dd></div>
@@ -277,9 +281,12 @@
       <p><a class="todo" href="#">Политика конфиденциальности</a></p>
     </div>
   </div>
+  <!-- Крупный слоган, срезанный нижним краем (приём Base Structures): декоративный, текст уже есть в H1 и title. Согласовать с заказчиком -->
+  <div class="foot__slogan" aria-hidden="true"><span>Управляем сложным</span></div>
 </footer>
 
-<script src="js/main.js" defer></script>
-<script src="js/motion.js" defer></script>
+<script src="js/main.js?v=e1facccc" defer></script>
+<script src="js/motion.js?v=f6c61b1c" defer></script>
+<script src="js/contact.js?v=bce53a34" defer></script>
 </body>
 </html>

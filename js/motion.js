@@ -5,7 +5,7 @@
 if (document.documentElement.classList.contains('motion')) {
   const $ = (s) => document.querySelector(s);
   const worlds = [...document.querySelectorAll('.world')]; // два окна одной полосы двигаются одинаково, поэтому стык не расходится
-  const contact = $('.contact'), cycle = $('.cycle');
+  const contact = $('.contact'), align = $('.contact .align'), cycle = $('.cycle'), narrow = matchMedia('(max-width: 900px)');
   const card = $('.cycle [data-scheme]'), sticky = $('.cycle .in');
   const stages = card.querySelectorAll('[role=tab]').length; // этапов схемы: сколько вкладок, столько равных отрезков прокрутки
   const fine = matchMedia('(hover: hover) and (pointer: fine)'); // камера — не на тач-экранах
@@ -23,12 +23,12 @@ if (document.documentElement.classList.contains('motion')) {
     const vh = innerHeight;
 
     // Сначала все чтения макета, потом записи: иначе каждый кадр принудительно пересчитывает раскладку
-    const cTop = contact.getBoundingClientRect().top;
+    const aTop = align.getBoundingClientRect().top;
     const r = pin.matches ? cycle.getBoundingClientRect() : null;
     const sH = r ? sticky.offsetHeight : 0;
 
     tgt.cam = fine.matches ? clamp(scrollY / (0.9 * vh)) : 0; // камера приближается на первом экране прокрутки
-    tgt.p = clamp((vh - cTop) / (0.85 * vh)); // блок 07: 0 — панели разобщены, 1 — выровнены
+    tgt.p = narrow.matches ? clamp((vh - aTop) / (0.35 * vh)) : clamp((0.9 * vh - aTop) / (0.55 * vh)); // «палочки»: 0 — разобщены, 1 — выровнены; сборка идёт, пока они на виду (на телефоне они ниже кнопки и собираются раньше)
     let busy = false;
     for (const key in tgt) {
       const d = tgt[key] - cur[key];

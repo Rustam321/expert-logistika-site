@@ -18,6 +18,8 @@
   --graphite-55: color-mix(in srgb, var(--graphite) 55%, transparent);
   --graphite-60: color-mix(in srgb, var(--graphite) 60%, transparent);
   --graphite-62: color-mix(in srgb, var(--graphite) 62%, transparent);
+  --milk-08: color-mix(in srgb, var(--milk) 8%, transparent);
+  --milk-16: color-mix(in srgb, var(--milk) 16%, transparent);
   --milk-40: color-mix(in srgb, var(--milk) 40%, transparent);
   --milk-60: color-mix(in srgb, var(--milk) 60%, transparent);
   --milk-72: color-mix(in srgb, var(--milk) 72%, transparent);
@@ -29,17 +31,22 @@
   --accent-80: color-mix(in srgb, var(--accent) 80%, transparent);
   --plane-08: color-mix(in srgb, var(--plane) 8%, transparent);
   --plane-55: color-mix(in srgb, var(--plane) 55%, transparent);
+  --accent-light: color-mix(in srgb, var(--accent) 55%, var(--milk)); /* голубой на графите: операторы формулы, фокус */
+  --ink-gradient: linear-gradient(140deg, var(--graphite) 50%, color-mix(in srgb, var(--graphite) 72%, var(--accent))); /* тёмные поверхности */
+  --title-gradient: linear-gradient(165deg, var(--graphite) 45%, var(--accent)); /* крупные заголовки, как «SIMURG» */
+  --title-gradient-dark: linear-gradient(165deg, var(--milk) 45%, var(--accent-light)); /* тот же ход на графите */
 
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 
   /* Мастер-промпт: H1 ≈ clamp(52px, 6vw, 104px), H2 44–72px. На телефонах ниже: «Управляем» в 52px не влезает в 360 px. */
   --fs-h1:   clamp(2.75rem, 6vw + .5rem, 6.5rem);
-  --fs-h2:   clamp(2rem, 4.4vw, 4.5rem);
-  --fs-lead: clamp(1.125rem, 1.4vw, 1.1875rem);
+  --fs-h2:   clamp(2rem, 2.2vw + 1.4rem, 4rem); /* один размер на все блоки: 54 px на 1440 */
+  --fs-lead: clamp(1.0625rem, 1.4vw, 1.1875rem);
   --fs-body: 1.0625rem;
   --fs-cap:  .8125rem;
 
   --shadow-soft: 0 1px 2px var(--graphite-08), 0 16px 36px -28px var(--graphite-50); /* контактная + мягкая тень */
   --gutter: clamp(20px, 5vw, 72px);
+  --edge: max(var(--gutter), (100% - 1440px) / 2); /* край колонки контента (мастер-промпт: не шире 1440 px) — по нему стоят логотип и меню */
   --ease: cubic-bezier(.22, 1, .36, 1);
 }

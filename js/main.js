@@ -12,11 +12,22 @@ if ('IntersectionObserver' in window && html.classList.contains('motion')) {
       el.addEventListener('transitionend', () => { el.style.transitionDelay = ''; }, { once: true });
       io.unobserve(el);
     });
-  }, { rootMargin: '0px 0px -8% 0px' });
+  }, { rootMargin: '0px 0px -2% 0px' }); // почти от края: после перехода по меню кнопка внизу блока не остаётся невидимой
   reveal.forEach((el) => io.observe(el));
 } else {
   reveal.forEach((el) => el.classList.add('is-in'));
 }
+
+// Дуги глобуса и ключевые особенности стартуют, когда их уже видно, а не при появлении краешка блока (иначе проигрываются за экраном)
+const onView = (sel, ratio, options) => document.querySelectorAll(sel).forEach((el) => {
+  if (!('IntersectionObserver' in window)) return el.classList.add('is-live');
+  new IntersectionObserver(([e], io) => { if (e.isIntersecting && e.intersectionRatio >= ratio) { el.classList.add('is-live'); io.disconnect(); } }, options).observe(el);
+});
+onView('.globe', .6, { threshold: .6 });
+onView('.pillars', 0, { rootMargin: '0px 0px -10% 0px' });
+
+// Первый экран «проявляется», когда фон уже декодирован: на медленной сети картинка не выскакивает после интро (запас 3 с — в <head>)
+document.querySelector('.plate--a img').decode().catch(() => {}).finally(() => html.classList.add('lit'));
 
 // Схема «Полный цикл»: вкладки (стрелки — вдоль списка, Home/End). Без JS все описания видны списком.
 // На десктопе прокрутка (motion.js) сама переключает этапы, пока человек не выбрал этап вручную.
@@ -26,8 +37,11 @@ document.querySelectorAll('[data-scheme]').forEach((card) => {
   const tablist = card.querySelector('[role=tablist]');
   const tabs = [...tablist.querySelectorAll('[role=tab]')];
   const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
-  const vertical = matchMedia('(max-width: 900px)'); // на телефоне этапы — вертикальный список
-  let current = -1, manual = false;
+  const vertical = matchMedia('(max-width: 1000px)'); // на телефоне и узком планшете этапы — вертикальный список
+  let current = -1, manual = false, byKeys = false, from = null, glide = 0; // from — этап прокрутки в момент ручного выбора; glide — плавный возврат к ней
+  // Фокус с клавиатуры запоминаем в момент получения: прокрутка стрелками после щелчка тоже делает вкладку :focus-visible
+  tablist.addEventListener('focusin', (e) => { byKeys = e.target.matches(':focus-visible'); });
+  tablist.addEventListener('focusout', () => { byKeys = false; });
 
   const orient = () => tablist.setAttribute('aria-orientation', vertical.matches ? 'vertical' : 'horizontal');
   vertical.addEventListener('change', orient);
@@ -51,12 +65,15 @@ document.querySelectorAll('[data-scheme]').forEach((card) => {
     }
     if (focus) tabs[i].focus();
   };
-  const choose = (i, focus) => { manual = true; arm(); scheme.classList.remove('scrub'); select(i, focus); scheme.style.setProperty('--a', i); };
+  const choose = (i, focus) => { manual = true; from = null; arm(); scheme.classList.remove('scrub'); select(i, focus); scheme.style.setProperty('--a', i); };
   tablist.addEventListener('pointerdown', () => card.classList.remove('kbd'));
   tablist.addEventListener('keydown', () => card.classList.add('kbd'), true); // с клавиатуры описание меняется без анимации
 
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => choose(i));
+    t.addEventListener('click', () => {
+      choose(i);
+      if (vertical.matches) live.scrollIntoView({ block: 'nearest', behavior: html.classList.contains('motion') ? 'smooth' : 'auto' }); // на телефоне описание под списком — показываем его
+    });
     t.addEventListener('keydown', (e) => {
       // Стрелки только вдоль списка: вертикальные стрелки на горизонтальной схеме остаются прокруткой страницы
       const step = (vertical.matches ? { ArrowDown: 1, ArrowUp: -1 } : { ArrowRight: 1, ArrowLeft: -1 })[e.key];
@@ -68,71 +85,51 @@ document.querySelectorAll('[data-scheme]').forEach((card) => {
 
   card.addEventListener('scheme:scroll', (e) => {
     const { i, a, inside, visible } = e.detail;
-    if (!visible) { manual = false; live.setAttribute('aria-live', 'off'); select(i); scheme.style.setProperty('--a', i); } // вышли из секции — автоматика снова
-    scheme.classList.toggle('scrub', inside && !manual); // пока этапы листает прокрутка, линия идёт за ней без запаздывания
-    if (inside && !manual) { select(i); scheme.style.setProperty('--a', a.toFixed(3)); }
+    // Ручной выбор держится, пока прокрутка не ушла дальше соседнего этапа или из секции — потом этапы снова листает она
+    if (manual && (!visible || (inside && Math.abs(i - (from ??= i)) > 1))) { manual = false; glide = Date.now() + 450; live.setAttribute('aria-live', 'off'); }
+    if (!visible) live.setAttribute('aria-live', 'off'); // вне секции диктор о сменах не сообщает
+    const held = manual || byKeys; // человек стоит на этапе клавиатурой — прокрутка его не переключает
+    scheme.classList.toggle('scrub', inside && !held && Date.now() > glide); // пока этапы листает прокрутка, линия идёт за ней без запаздывания
+    if (!held) { select(i); scheme.style.setProperty('--a', inside ? a.toFixed(3) : i); }
   });
   select(0);
 });
 
-// Карусель «Товарный профиль»: сама прокрутка — scroll-snap в css, здесь стрелки и автопрокрутка. Автопрокрутка (раз в 4,5 с) стоит,
-// пока на карусель наведена мышь или в ней фокус, пока её не видно, 10 с после свайпа и стрелок и пока человек не нажал
-// «Остановить»; при reduced-motion и Save-Data выключена с начала (WCAG 2.2.2: движение дольше 5 секунд должно останавливаться).
-const profile = document.querySelector('.profile');
-const track = profile.querySelector('.carousel__track'), play = profile.querySelector('[data-play]');
-{
-  const carousel = track.parentElement, smooth = html.classList.contains('motion') ? 'smooth' : 'auto';
-  let paused = false, hold = false, seen = false, touched = 0;
-  const wait = () => { touched = Date.now(); }; // человек листает сам — не уводим картинку из-под пальца
-  const go = (dir) => {
-    const step = track.querySelector('.slide').offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0);
-    const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-    const left = dir > 0 ? (end ? 0 : track.scrollLeft + step) : (track.scrollLeft < 4 ? track.scrollWidth : track.scrollLeft - step);
-    track.scrollTo({ left, behavior: smooth });
-  };
-  const setPaused = (p) => {
-    paused = p;
-    profile.classList.toggle('is-paused', p);
-    play.setAttribute('aria-label', p ? 'Запустить автопрокрутку' : 'Остановить автопрокрутку');
-  };
-  profile.querySelectorAll('[data-dir]').forEach((b) => b.addEventListener('click', () => { wait(); go(+b.dataset.dir); }));
-  play.addEventListener('click', () => { touched = 0; setPaused(!paused); });
-  track.addEventListener('touchstart', wait, { passive: true });
-  const hover = (on) => (e) => { if (e.pointerType === 'mouse') hold = on; }; // касание не должно «залипать» паузой
-  carousel.addEventListener('pointerenter', hover(true));
-  carousel.addEventListener('pointerleave', hover(false));
-  carousel.addEventListener('focusin', () => { hold = true; });
-  carousel.addEventListener('focusout', () => { hold = false; });
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(carousel);
-  setPaused(!html.classList.contains('motion'));
-  setInterval(() => { if (!paused && !hold && seen && !document.hidden && Date.now() - touched > 10000) go(1); }, 4500);
-}
-
-// Подсветка пункта меню по положению на странице (полоса в середине окна). У «Товарного профиля» своего пункта нет — горит «География»
+// Подсветка пункта меню по положению на странице (полоса в середине окна). У «Товарного профиля» своего пункта нет — горит
+// «География», у блока с формулой пункта нет. «Контакты» — подвал: он ниже середины окна, поэтому горит, когда виден наполовину
 const links = [...document.querySelectorAll('.top nav a, .menu a:not(.btn)')]; // меню шапки и меню телефона
+let section = '', atFoot = false;
+const mark = () => { const id = atFoot ? 'contacts' : section; links.forEach((a) => (a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); };
 const spy = new IntersectionObserver((entries) => {
-  entries.filter((e) => e.isIntersecting).forEach((e) => {
-    const id = e.target.id === 'profile' ? 'geo' : e.target.id;
-    links.forEach((a) => (a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-  });
+  entries.filter((e) => e.isIntersecting).forEach((e) => { section = e.target.id === 'profile' ? 'geo' : e.target.id; });
+  mark();
 }, { rootMargin: '-45% 0px -50% 0px' });
-[document.querySelector('.hero'), ...['about', 'cycle', 'geo', 'profile', 'simurg', 'contact'].map((id) => document.getElementById(id))]
+[document.querySelector('.hero'), ...['about', 'cycle', 'geo', 'profile', 'contact', 'simurg'].map((id) => document.getElementById(id))]
   .forEach((el) => spy.observe(el));
+new IntersectionObserver(([e]) => { atFoot = e.intersectionRatio >= .5; mark(); }, { threshold: .5 }).observe(document.getElementById('contacts'));
 
-// Огоньки по дугам глобуса — копии дуг (тот же путь и --i), анимацию задаёт css после появления блока
+// Глобус в движении: свечение и молочный ореол дуг и «огоньки» — копии тех же путей (тот же --i), без дорогих фильтров.
+// Анимацию задаёт css, когда глобус на экране
 if (html.classList.contains('motion')) {
-  document.querySelectorAll('.globe .arc').forEach((a) => { const r = a.cloneNode(); r.setAttribute('class', 'ride'); a.after(r); });
+  const copy = (a, cls) => { const c = a.cloneNode(); c.setAttribute('class', cls); return c; };
+  document.querySelectorAll('.globe .arc').forEach((a) => {
+    const cls = a.getAttribute('class');
+    a.before(copy(a, cls + ' glow'), copy(a, cls + ' under'));
+    a.after(copy(a, 'ride under'), copy(a, 'ride'));
+  });
 }
+
+// Направления: подпись на глобусе и строка списка — один выбор. Нажатие держит подсветку своих дуг, повторное снимает
+const picks = [...document.querySelectorAll('button.tag, button.route')];
+picks.forEach((b) => {
+  b.setAttribute('aria-pressed', 'false');
+  b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; picks.forEach((p) => p.setAttribute('aria-pressed', String(on && p.dataset.k === b.dataset.k))); });
+});
 
 // Меню разделов на телефоне: после выбора раздела и при расширении окна закрывается
 const menu = document.getElementById('menu');
 menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.hidePopover?.(); });
 matchMedia('(min-width: 1001px)').addEventListener('change', (e) => { if (e.matches && menu.hidePopover && menu.matches(':popover-open')) menu.hidePopover(); });
-
-// Логотип: на первом экране без плашки, после прокрутки — с плашкой и компактнее (css .brand)
-const onScroll = () => html.classList.toggle('scrolled', scrollY > 24);
-addEventListener('scroll', onScroll, { passive: true });
-onScroll();
 
 // Заглушки без адреса (.todo с href="#"): клик не должен открывать новую вкладку с этой же страницей
 document.querySelectorAll('a.todo[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
