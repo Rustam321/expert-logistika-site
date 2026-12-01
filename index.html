@@ -13,12 +13,12 @@
 <meta property="og:description" content="Внешнеторговые сделки полного цикла для российского бизнеса: от закупки и финансирования до таможни и поставки товара.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="preload" href="img/bg-2400.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="img/bg-2400.webp" imagesrcset="img/bg-2400.webp 2400w, img/bg-3840.webp 3840w" imagesizes="100vw" as="image" type="image/webp" fetchpriority="high">
 <link rel="preload" href="fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css?v=9d14df1c">
-<link rel="stylesheet" href="css/tokens.css?v=b1419e59">
-<link rel="stylesheet" href="css/site.css?v=a5c36668">
+<link rel="stylesheet" href="css/tokens.css?v=e945bdc6">
+<link rel="stylesheet" href="css/site.css?v=f02a0243">
 <noscript><style>.panel[hidden] { display: block !important; }</style></noscript>
 <script>
   // .motion — только если нет prefers-reduced-motion и Save-Data; иначе статичные финальные кадры
@@ -67,13 +67,13 @@
        при первой прокрутке. -->
   <div class="plate plate--a" aria-hidden="true">
     <div class="world">
-      <img src="img/bg-2400.webp" alt="" width="2400" height="7322" fetchpriority="high" decoding="async">
+      <img src="img/bg-2400.webp" srcset="img/bg-2400.webp 2400w, img/bg-3840.webp 3840w" sizes="100vw" alt="" width="2400" height="7322" fetchpriority="high" decoding="async">
       <svg class="world__lines" viewBox="0 0 2400 7322" preserveAspectRatio="xMidYMin slice" focusable="false"><line x1="1262" y1="1066" x2="1992" y2="2000" pathLength="1"/></svg>
     </div>
   </div>
   <div class="plate plate--b" aria-hidden="true">
     <div class="world">
-      <img src="img/bg-2400.webp" alt="" width="2400" height="7322" loading="lazy" decoding="async">
+      <img src="img/bg-2400.webp" srcset="img/bg-2400.webp 2400w, img/bg-3840.webp 3840w" sizes="100vw" alt="" width="2400" height="7322" loading="lazy" decoding="async">
     </div>
   </div>
 
@@ -182,9 +182,9 @@
           <circle class="pt pt--ru" cx="390.8" cy="387.9" r="10"/>
         </svg>
         <button type="button" class="tag tag--cn" data-k="cn" style="left:79.3%;top:42.9%;--tx:-50%;--ty:60%">Китай</button>
-        <button type="button" class="tag tag--eu" data-k="eu" style="left:28.5%;top:36.3%;--tx:calc(-100% - 12px);--ty:-50%">Европа</button>
-        <button type="button" class="tag tag--eg" data-k="eg" style="left:29.2%;top:57.4%;--tx:calc(-100% - 12px);--ty:-50%">Египет</button>
-        <button type="button" class="tag tag--ir" data-k="ir" style="left:43.0%;top:56.3%;--tx:12px;--ty:-50%">Иран</button>
+        <button type="button" class="tag tag--eu" data-k="eu" style="left:28.5%;top:36.3%;--tx:calc(-100% - .75rem);--ty:-50%">Европа</button>
+        <button type="button" class="tag tag--eg" data-k="eg" style="left:29.2%;top:57.4%;--tx:calc(-100% - .75rem);--ty:-50%">Египет</button>
+        <button type="button" class="tag tag--ir" data-k="ir" style="left:43.0%;top:56.3%;--tx:.75rem;--ty:-50%">Иран</button>
         <span class="tag tag--ru" style="left:39.1%;top:38.8%;--tx:-50%;--ty:-175%">Россия</span>
       </div>
     </div>
@@ -222,11 +222,11 @@
     <div class="in">
       <!-- Тонкие плоскости: по прокрутке собираются из разброса в крупный X (css «Графит»). Первыми в панели, под текстом -->
       <div class="align" aria-hidden="true">
-        <i style="--k:0;--x0:-110px;--y0:70px;--r0:-26deg"></i>
-        <i style="--k:1;--x0:70px;--y0:-90px;--r0:34deg"></i>
-        <i style="--k:2;--x0:-40px;--y0:110px;--r0:18deg"></i>
-        <i style="--k:3;--x0:100px;--y0:60px;--r0:-38deg"></i>
-        <i style="--k:4;--x0:-70px;--y0:-80px;--r0:28deg"></i>
+        <i style="--k:0;--x0:-6.875rem;--y0:4.375rem;--r0:-26deg"></i>
+        <i style="--k:1;--x0:4.375rem;--y0:-5.625rem;--r0:34deg"></i>
+        <i style="--k:2;--x0:-2.5rem;--y0:6.875rem;--r0:18deg"></i>
+        <i style="--k:3;--x0:6.25rem;--y0:3.75rem;--r0:-38deg"></i>
+        <i style="--k:4;--x0:-4.375rem;--y0:-5rem;--r0:28deg"></i>
       </div>
       <h2 id="h-contact" class="reveal"><span class="title">У&nbsp;каждой сделки своя формула. У&nbsp;нас&nbsp;— решение</span></h2>
       <!-- «Формула» без уравнений (выбор пользователя вместо «Задача + X₁ + X₂ + X₃»): задача — X с тремя неизвестными — результат -->
@@ -244,7 +244,7 @@
       <div class="portal reveal">
         <!-- Логотип SIMURG: файл заказчика (brand/simurg-logo-original.png, 1254×1254, прозрачный фон), здесь только уменьшенный до 960 px.
              Крупный, без рамок и линий; выходит из стеклянной панели с текстом. Декоративный: имя есть в заголовке. От 1001 px — справа, уже — над панелью -->
-        <img class="portal__logo" src="img/simurg-logo.webp" width="960" height="960" alt="" loading="lazy" decoding="async">
+        <img class="portal__logo" src="img/simurg-logo.webp" srcset="img/simurg-logo.webp 960w, img/simurg-logo-1254.webp 1254w" sizes="(min-width: 1001px) 46vw, 70vw" width="960" height="960" alt="" loading="lazy" decoding="async">
         <div class="portal__body">
           <h2 id="h-simurg"><span class="sim__word">SIMURG</span> <span class="sim__sub">Цифровая среда для&nbsp;работы со&nbsp;сделкой</span></h2>
           <p class="lead">„Эксперт Логистика“ выступает оператором международной интеллектуальной торговой системы SIMURG на&nbsp;территории Российской Федерации.</p>
