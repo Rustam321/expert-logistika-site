@@ -11,7 +11,7 @@
     sent: 'Заявка отправлена. Мы свяжемся с Вами.', failed: 'Не удалось отправить. Напишите нам на ',
   };
   const clean = (s) => s.replace(/\s+/g, ' ').trim();
-  const field = (label, input) => `<label${input.includes('<textarea') || input.includes('<select') ? ' class="ask__wide"' : ''}><span>${label}</span>${input}<small class="ask__error"></small></label>`;
+  const field = (label, input) => `<label${input.includes('<textarea') || input.includes('<select') ? ' class="ask__wide"' : ''}><span>${label}</span>${input}<small class="ask__error" aria-hidden="true"></small></label>`;
   const req = '<b aria-hidden="true">*</b>';
 
   const dlg = document.createElement('dialog');
@@ -29,7 +29,7 @@
         ${field('Телефон', '<input name="phone" type="tel" autocomplete="tel" maxlength="60">')}
         ${field('Категория товара', '<select name="category"><option value="">Не выбрано</option></select>')}
         ${field(`Задача ${req}`, '<textarea name="message" rows="4" required maxlength="5000" placeholder="Товар, объём, откуда и куда поставка"></textarea>')}
-        <label class="ask__check ask__wide"><input type="checkbox" name="consent" value="1" required><span>Я согласен на обработку моих персональных данных в&nbsp;соответствии с&nbsp;<a class="todo" href="#">Политикой конфиденциальности</a></span><small class="ask__error"></small></label>
+        <label class="ask__check ask__wide"><input type="checkbox" name="consent" value="1" required><span>Я согласен на обработку моих персональных данных в&nbsp;соответствии с&nbsp;<a class="todo" href="#">Политикой конфиденциальности</a></span><small class="ask__error" aria-hidden="true"></small></label>
         <input type="hidden" name="ts" value="">
         <div class="vh" aria-hidden="true"><label>Не заполняйте это поле<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="ask__foot ask__wide">
@@ -41,8 +41,10 @@
     </div>`;
   const form = dlg.querySelector('form'), status = dlg.querySelector('.ask__status'), submit = form.querySelector('[type=submit]');
   const fields = [...form.querySelectorAll('input:not([type=hidden]):not([name=website]), select, textarea')];
+  // подсказка — описание поля, а не часть его названия: диктор читает её при фокусе на поле
+  fields.forEach((el) => { const err = el.closest('label').querySelector('.ask__error'); err.id = `ask-err-${el.name}`; el.setAttribute('aria-describedby', err.id); });
   // категории — из самой страницы: список на главной или плиты на странице товаров
-  document.querySelectorAll('.pidx span, .pcard h2').forEach((e) => form.elements.category.add(new Option(clean(e.textContent))));
+  document.querySelectorAll('.pidx span, .pcard:not([data-category]) h2').forEach((e) => form.elements.category.add(new Option(clean(e.textContent))));
   form.elements.category.add(new Option('Другое'));
   // политика конфиденциальности — заглушка (.todo), пока заказчик не прислал текст
   dlg.querySelector('a.todo').addEventListener('click', (e) => e.preventDefault());
@@ -69,7 +71,7 @@
     if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     const card = a.closest('.pcard');
-    if (card) form.elements.category.value = clean(card.querySelector('h2').textContent);
+    if (card) form.elements.category.value = card.dataset.category || clean(card.querySelector('h2').textContent);
     say('');
     fields.forEach((el) => { el.removeAttribute('aria-invalid'); el.closest('label').querySelector('.ask__error').textContent = ''; });
     form.elements.ts.value = String(Date.now()); // сервер отсеет отправку быстрее трёх секунд
