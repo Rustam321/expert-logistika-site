@@ -29,7 +29,7 @@
         ${field('Телефон', '<input name="phone" type="tel" autocomplete="tel" maxlength="60">')}
         ${field('Категория товара', '<select name="category"><option value="">Не выбрано</option></select>')}
         ${field(`Задача ${req}`, '<textarea name="message" rows="4" required maxlength="5000" placeholder="Товар, объём, откуда и куда поставка"></textarea>')}
-        <label class="ask__check ask__wide"><input type="checkbox" name="consent" value="1" required><span>Я согласен на обработку моих персональных данных в&nbsp;соответствии с&nbsp;<a class="todo" href="#">Политикой конфиденциальности</a></span><small class="ask__error" aria-hidden="true"></small></label>
+        <label class="ask__check ask__wide"><input type="checkbox" name="consent" value="1" required><span>Я согласен на обработку моих персональных данных в&nbsp;соответствии с&nbsp;<a href="privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a></span><small class="ask__error" aria-hidden="true"></small></label>
         <input type="hidden" name="ts" value="">
         <div class="vh" aria-hidden="true"><label>Не заполняйте это поле<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="ask__foot ask__wide">
@@ -46,8 +46,6 @@
   // категории — из самой страницы: список на главной или плиты на странице товаров
   document.querySelectorAll('.pidx span, .pcard:not([data-category]) h2').forEach((e) => form.elements.category.add(new Option(clean(e.textContent))));
   form.elements.category.add(new Option('Другое'));
-  // политика конфиденциальности — заглушка (.todo), пока заказчик не прислал текст
-  dlg.querySelector('a.todo').addEventListener('click', (e) => e.preventDefault());
   document.body.append(dlg);
 
   const showError = (el) => {

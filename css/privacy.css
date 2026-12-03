@@ -1,0 +1,10 @@
+/* Страница «Политика конфиденциальности»: длинный текст в одной колонке поверх фона страницы товаров. */
+.legal { max-width: 46rem; margin-top: clamp(2rem, 5vh, 3.5rem); font-size: 1.0625rem; line-height: 1.65; }
+.legal__date { color: var(--ink-70, inherit); font-size: .9375rem; }
+.legal h2 { margin: 2.25rem 0 .75rem; font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.25; }
+.legal p, .legal ul { margin: 0 0 1rem; }
+.legal ul { padding-left: 1.25rem; }
+.legal li { margin-bottom: .375rem; }
+.legal a { text-underline-offset: .25rem; text-decoration-color: var(--accent); text-decoration-thickness: .125rem; }
+.page .in > h1 { font-size: clamp(2.25rem, 4.6vw, 4.25rem); }
+.page .in > .lead { margin-top: 1.25rem; max-width: 40rem; }
