@@ -4,7 +4,7 @@
 // Без JS и без <dialog> кнопки с data-ask остаются обычными ссылками (на блок 07 или письмо).
 (() => {
   if (typeof HTMLDialogElement !== 'function' || !HTMLDialogElement.prototype.showModal) return;
-  const MAIL = 'info@exsplog.ru'; // меняется и в подвале, и в contact.php
+  const MAIL = 'info@x-logistics.ru'; // меняется и в подвале, и в contact.php
   const T = {
     valueMissing: 'Заполните это поле', consentMissing: 'Без согласия заявку принять нельзя', typeMismatch: 'Проверьте адрес почты',
     invalid: 'Проверьте значение', checkFields: 'Проверьте отмеченные поля.', sending: 'Отправляем…',
@@ -74,9 +74,10 @@
     if (card) form.elements.category.value = card.dataset.category || clean(card.querySelector('h2').textContent);
     say('');
     fields.forEach((el) => { el.removeAttribute('aria-invalid'); el.closest('label').querySelector('.ask__error').textContent = ''; });
-    form.elements.ts.value = String(Date.now()); // сервер отсеет отправку быстрее трёх секунд
+    opened = Date.now();
     dlg.showModal();
   });
+  let opened = Date.now(); // когда открыли окно; при отправке уходит в ts, сервер отсеет отправку быстрее трёх секунд (часы посетителя не важны)
   dlg.querySelector('.ask__close').addEventListener('click', () => dlg.close());
   // щелчок по затемнению закрывает; выделение текста, отпущенное за краем окна, — нет
   let down = null;
@@ -104,6 +105,7 @@
     e.preventDefault();
     const bad = fields.filter((el) => !showError(el));
     if (bad.length) { bad[0].focus(); say(T.checkFields, 'is-fail'); return; }
+    form.elements.ts.value = String(Date.now() - opened);
     const data = new FormData(form);
     submit.disabled = true;
     say(T.sending);
